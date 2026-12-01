@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
 
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Science+Gothic:wght@100..900&display=swap');
+
 * {
   box-sizing: border-box;
 }
@@ -10,6 +12,7 @@ body {
   color: #222222;
 
   min-height: 100vh;
+  /* Вертикальный Flex-контейнер для основных частей страницы */
   display: flex;
   flex-direction: column;
 }
@@ -21,18 +24,23 @@ main {
   margin: 0 auto;
   padding: 20px;
 
+  /* Основной блок занимает свободное место, чтобы подвал
+     находился внизу окна при небольшом количестве содержимого */
   flex: 1;
 }
 
 h1 {
+  font-family: "Oswald", sans-serif;
   color: #1e3a5f;
   font-size: 40px;
   font-weight: 700;
   text-align: center;
+
 }
 
 p {
   line-height: 1.5;
+
 }
 
 a {
@@ -54,12 +62,29 @@ header {
   min-height: 120px;
   max-height: 160px;
   position: relative;
+
 }
 
 nav {
   position: absolute;
   top: 10px;
   right: 20px;
+
+  /* Создаём Flex-контейнер для ссылок навигации */
+  display: flex;
+
+  /* Располагаем ссылки горизонтально
+     и разрешаем перенос при нехватке места */
+  flex-flow: row wrap;
+
+  /* Выравниваем ссылки вдоль главной оси */
+  justify-content: flex-end;
+
+  /* Центрируем ссылки по поперечной оси */
+  align-items: center;
+
+  /* Задаём промежутки между ссылками */
+  gap: 20px;
 }
 
 figure img {
@@ -97,16 +122,16 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-    background-color: #315c8c;
+  background-color: #315c8c;
 }
 
 button[type="submit"]:active {
-    background-color: #142a45;
+  background-color: #142a45;
 }
 
 button[type="submit"]:focus {
-    outline: 3px solid orange;
-    outline-offset: 3px;
+  outline: 3px solid orange;
+  outline-offset: 3px;
 }
 
 input[type="radio"] {
@@ -120,67 +145,63 @@ footer {
   text-align: center;
 }
 
-
 nav a {
-    margin-left: 15px;
+  /* Ссылки не растягиваются, могут сжиматься,
+     базовый размер определяется автоматически */
+  flex: 0 1 auto;
 }
 
 
 nav a:hover {
-    color: red;
-    text-decoration: underline;
+  color: red;
+  text-decoration: underline;
 }
 
-
 nav a:active {
-    color: green;
+  color: green;
 }
 
 nav a:focus {
-    outline: 2px solid orange;
-    outline-offset: 3px;
+  outline: 2px solid orange;
+  outline-offset: 3px;
 }
-
-
 
 input:focus {
-    outline: 2px solid #2563eb;
-    outline-offset: 2px;
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
-
 
 input::placeholder {
-    color: #777777;
-    font-style: italic;
+  color: #777777;
+  font-style: italic;
 }
 
-
 input[type="radio"]:checked {
-    accent-color: #1e3a5f;
+  accent-color: #1e3a5f;
 }
 
 input:checked + label {
-    color: red;
-    text-decoration: line-through;
+  color: red;
+  text-decoration: line-through;
 }
 
 ::selection {
-    background-color: #1e3a5f;
-    color: white;
+  background-color: #1e3a5f;
+  color: white;
 }
 
 input:required {
-    background-color: #fff3cd;
+  background-color: #fff3cd;
 }
 
 .pseudo-list li:nth-child(odd) {
-    background-color: #dbeafe;
+  background-color: #dbeafe;
 }
 
 .pseudo-list li:nth-child(even) {
-    background-color: #fef3c7;
+  background-color: #fef3c7;
 }
 
 input[type="checkbox"]:checked + label {
-    font-weight: bold;
+  font-weight: bold;
 }
